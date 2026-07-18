@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Tasan Win - Color Game</title>
+
+<style>
+
+body{
+margin:0;
+font-family:Arial,sans-serif;
+background:#111;
+color:white;
+text-align:center;
+}
+
+
+nav{
+background:#222;
+padding:15px;
+}
+
+nav a{
+color:white;
+text-decoration:none;
+margin:8px;
+font-size:14px;
+font-weight:bold;
+}
+
+nav a:hover{
+color:#FFD700;
+}
+
+
+h1{
+margin-top:20px;
+color:#FFD700;
+}
+
+
+#score,#timer{
+font-size:22px;
+margin:10px;
+}
+
+
+#target{
+font-size:28px;
+margin:20px;
+font-weight:bold;
+}
+
+
+.colors{
+display:grid;
+grid-template-columns:repeat(2,140px);
+gap:20px;
+justify-content:center;
+margin-top:30px;
+}
+
+
+.btn{
+width:140px;
+height:140px;
+border:none;
+border-radius:15px;
+cursor:pointer;
+}
+
+
+.red{background:red;}
+.green{background:green;}
+.blue{background:blue;}
+.yellow{background:gold;}
+
+
+#again{
+display:none;
+margin-top:30px;
+padding:12px 30px;
+font-size:18px;
+border:none;
+border-radius:10px;
+background:#FFD700;
+cursor:pointer;
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<nav>
+
+<a href="index.html">🏠 Home</a>
+<a href="game.html">🎮 Game</a>
+<a href="profile.html">👤 Profile</a>
+<a href="leaderboard.html">🏆 Leaderboard</a>
+<a href="settings.html">⚙️ Settings</a>
+<a href="contact.html">📞 Contact</a>
+
+</nav>
+
+
+
+<h1>🎮 TASAN WIN</h1>
+
+
+<div id="score">
+Score | स्कोर : 0
+</div>
+
+
+<div id="timer">
+Time | समय : 30
+</div>
+
+
+<p>
+Choose This Color | यह रंग चुनें
+</p>
+
+
+<div id="target"></div>
+
+
+<div class="colors">
+
+<button class="btn red" onclick="check('Red')"></button>
+
+<button class="btn green" onclick="check('Green')"></button>
+
+<button class="btn blue" onclick="check('Blue')"></button>
+
+<button class="btn yellow" onclick="check('Yellow')"></button>
+
+</div>
+
+
+<button id="again" onclick="location.reload()">
+Play Again | फिर खेलें
+</button>
+
+
+
+<script>
+
+let colors=["Red","Green","Blue","Yellow"];
+
+let score=0;
+
+let time=30;
+
+let target="";
+
+
+function nextColor(){
+
+target=colors[Math.floor(Math.random()*colors.length)];
+
+document.getElementById("target").innerHTML=target;
+
+}
+
+
+function check(color){
+
+if(time<=0) return;
+
+
+if(color===target){
+
+score++;
+
+document.getElementById("score").innerHTML=
+"Score | स्कोर : "+score;
+
+}
+
+
+nextColor();
+
+}
+
+
+nextColor();
+
+
+
+let t=setInterval(function(){
+
+
+time--;
+
+
+document.getElementById("timer").innerHTML=
+"Time | समय : "+time;
+
+
+
+if(time<=0){
+
+clearInterval(t);
+
+document.getElementById("target").innerHTML=
+"Game Over | गेम समाप्त";
+
+
+document.getElementById("again").style.display=
+"inline-block";
+
+}
+
+
+},1000);
+
+
+</script>
+<!-- Bottom Navigation -->
+
+<div class="bottom-nav">
+
+<a href="index.html">🏠<br>Home</a>
+
+<a href="game.html">🎮<br>Game</a>
+
+<a href="profile.html">👤<br>Profile</a>
+
+<a href="settings.html">⚙️<br>Settings</a>
+
+</div>
+
+
+<style>
+
+.bottom-nav{
+
+position:fixed;
+bottom:0;
+left:0;
+width:100%;
+background:#222;
+display:flex;
+justify-content:space-around;
+padding:10px 0;
+
+}
+
+
+.bottom-nav a{
+
+color:white;
+text-decoration:none;
+font-size:14px;
+font-weight:bold;
+text-align:center;
+
+}
+
+
+.bottom-nav a:hover{
+
+color:#FFD700;
+transform:scale(1.1);
+
+}
+
+
+</style>
+
+</body>
+</html>

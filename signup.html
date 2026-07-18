@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Sign Up | Tasan Win</title>
+
+<style>
+
+body{
+margin:0;
+font-family:Arial,sans-serif;
+background:linear-gradient(135deg,#4A00E0,#8E2DE2);
+min-height:100vh;
+}
+
+nav{
+background:#222;
+padding:15px;
+text-align:center;
+}
+
+nav a{
+color:white;
+text-decoration:none;
+margin:8px;
+font-size:14px;
+font-weight:bold;
+}
+
+nav a:hover{
+color:#FFD700;
+}
+
+.box{
+background:#fff;
+padding:30px;
+border-radius:15px;
+width:330px;
+text-align:center;
+box-shadow:0 0 20px rgba(0,0,0,0.3);
+margin:40px auto;
+}
+
+h2{
+color:#4A00E0;
+margin-bottom:20px;
+}
+
+input{
+width:90%;
+padding:12px;
+margin:8px 0;
+border:1px solid #ccc;
+border-radius:8px;
+font-size:15px;
+}
+
+button{
+width:100%;
+padding:12px;
+background:#FFD700;
+border:none;
+border-radius:8px;
+font-size:16px;
+font-weight:bold;
+cursor:pointer;
+}
+
+button:hover{
+background:#FFC107;
+}
+
+a{
+text-decoration:none;
+font-weight:bold;
+}
+
+</style>
+
+<script>
+
+function signup(){
+alert("Account Created Successfully! | अकाउंट सफलतापूर्वक बन गया।");
+window.location.href="login.html";
+}
+
+</script>
+
+</head>
+
+<body>
+
+<nav>
+<a href="index.html">🏠 Home</a>
+<a href="game.html">🎮 Game</a>
+<a href="profile.html">👤 Profile</a>
+<a href="leaderboard.html">🏆 Leaderboard</a>
+<a href="settings.html">⚙️ Settings</a>
+<a href="contact.html">📞 Contact</a>
+</nav>
+
+
+<div class="box">
+
+<h2>Sign Up | साइन अप</h2>
+
+<input type="text" placeholder="Full Name | पूरा नाम">
+
+<input type="email" placeholder="Email | ईमेल">
+
+<input type="text" placeholder="Mobile Number | मोबाइल नंबर">
+
+<input type="password" placeholder="Password | पासवर्ड">
+
+<input type="password" placeholder="Confirm Password | पासवर्ड दोबारा लिखें">
+
+<button onclick="signup()">
+Create Account | अकाउंट बनाएं
+</button>
+
+
+<p>
+Already have an account?
+<br>
+<a href="login.html" style="color:#4A00E0;">
+Login | लॉगिन
+</a>
+</p>
+
+
+<p>
+<a href="index.html" style="color:#4A00E0;">
+⬅ Home | होम
+</a>
+</p>
+
+</div>
+<!-- Bottom Navigation -->
+
+<div class="bottom-nav">
+
+<a href="index.html">🏠<br>Home</a>
+
+<a href="game.html">🎮<br>Game</a>
+
+<a href="profile.html">👤<br>Profile</a>
+
+<a href="settings.html">⚙️<br>Settings</a>
+
+</div>
+
+
+<style>
+
+.bottom-nav{
+
+position:fixed;
+bottom:0;
+left:0;
+width:100%;
+background:#222;
+display:flex;
+justify-content:space-around;
+padding:10px 0;
+
+}
+
+
+.bottom-nav a{
+
+color:white;
+text-decoration:none;
+font-size:14px;
+font-weight:bold;
+text-align:center;
+
+}
+
+
+.bottom-nav a:hover{
+
+color:#FFD700;
+transform:scale(1.1);
+
+}
+
+
+</style>
+</body>
+</html>

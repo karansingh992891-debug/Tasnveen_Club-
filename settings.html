@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Settings | Tasan Win</title>
+
+
+<style>
+
+body{
+margin:0;
+font-family:Arial,sans-serif;
+background:#111;
+color:white;
+text-align:center;
+}
+
+
+
+nav{
+background:#222;
+padding:15px;
+}
+
+
+nav a{
+color:white;
+text-decoration:none;
+margin:8px;
+font-size:14px;
+font-weight:bold;
+}
+
+
+nav a:hover{
+color:#FFD700;
+}
+
+
+
+.box{
+
+width:320px;
+margin:40px auto;
+background:#222;
+padding:25px;
+border-radius:15px;
+
+}
+
+
+
+h1{
+
+color:#FFD700;
+
+}
+
+
+
+.option{
+
+background:white;
+color:black;
+padding:15px;
+margin:15px;
+border-radius:10px;
+
+}
+
+
+
+button{
+
+padding:12px 25px;
+border:none;
+border-radius:10px;
+background:#FFD700;
+font-weight:bold;
+cursor:pointer;
+
+}
+
+
+
+button:hover{
+
+background:#FFC107;
+
+}
+
+
+
+button a{
+
+color:black;
+text-decoration:none;
+
+}
+
+
+</style>
+
+
+</head>
+
+
+<body>
+
+
+
+<nav>
+
+<a href="index.html">🏠 Home</a>
+<a href="game.html">🎮 Game</a>
+<a href="profile.html">👤 Profile</a>
+<a href="leaderboard.html">🏆 Leaderboard</a>
+<a href="settings.html">⚙️ Settings</a>
+<a href="contact.html">📞 Contact</a>
+
+</nav>
+
+
+
+
+<h1>
+⚙️ Settings | सेटिंग्स
+</h1>
+
+
+
+
+<div class="box">
+
+
+<div class="option">
+
+🌐 Language | भाषा
+
+<br><br>
+
+Hindi + English
+
+</div>
+
+
+
+
+<div class="option">
+
+🌙 Dark Mode | डार्क मोड
+
+<br><br>
+
+<button onclick="darkMode()">
+ON / OFF
+</button>
+
+</div>
+
+
+
+
+<br>
+
+
+<button>
+
+<a href="index.html">
+🏠 Home | होम
+</a>
+
+</button>
+
+
+</div>
+
+
+
+
+
+<script>
+
+function darkMode(){
+
+if(document.body.style.background=="white"){
+
+document.body.style.background="#111";
+document.body.style.color="white";
+
+}
+
+else{
+
+document.body.style.background="white";
+document.body.style.color="black";
+
+}
+
+}
+
+</script>
+
+
+
+</body>
+<!-- Bottom Navigation -->
+
+<div class="bottom-nav">
+
+<a href="index.html">🏠<br>Home</a>
+
+<a href="game.html">🎮<br>Game</a>
+
+<a href="profile.html">👤<br>Profile</a>
+
+<a href="settings.html">⚙️<br>Settings</a>
+
+</div>
+
+
+<style>
+
+.bottom-nav{
+
+position:fixed;
+bottom:0;
+left:0;
+width:100%;
+background:#222;
+display:flex;
+justify-content:space-around;
+padding:10px 0;
+
+}
+
+
+.bottom-nav a{
+
+color:white;
+text-decoration:none;
+font-size:14px;
+font-weight:bold;
+text-align:center;
+
+}
+
+
+.bottom-nav a:hover{
+
+color:#FFD700;
+transform:scale(1.1);
+
+}
+
+
+</style>
+</html>
