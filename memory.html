@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Memory Game | Tasan Win</title>
+
+<style>
+
+body{
+margin:0;
+font-family:Arial,sans-serif;
+background:#111;
+color:white;
+text-align:center;
+}
+
+h1{
+color:#FFD700;
+}
+
+#score,#time{
+font-size:22px;
+margin:15px;
+}
+
+.game{
+display:grid;
+grid-template-columns:repeat(4,70px);
+gap:15px;
+justify-content:center;
+margin-top:30px;
+}
+
+.card{
+width:70px;
+height:70px;
+background:#444;
+border-radius:10px;
+cursor:pointer;
+font-size:30px;
+display:flex;
+align-items:center;
+justify-content:center;
+}
+
+.open{
+background:white;
+}
+
+button{
+margin-top:25px;
+padding:12px 30px;
+background:#FFD700;
+border:none;
+border-radius:10px;
+font-weight:bold;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<h1>🧠 Tasan Win Memory Game</h1>
+
+<div id="score">
+Score | स्कोर: 0
+</div>
+
+<div id="time">
+Time | समय: 30
+</div>
+
+
+<div class="game" id="game"></div>
+
+
+<button onclick="location.reload()">
+Play Again | फिर खेलें
+</button>
+
+
+
+<script>
+
+let colors=[
+"🔴","🔴",
+"🟢","🟢",
+"🔵","🔵",
+"🟡","🟡"
+];
+
+colors.sort(()=>Math.random()-0.5);
+
+
+let first="";
+let second="";
+let lock=false;
+let score=0;
+let time=30;
+
+
+let game=document.getElementById("game");
+
+
+colors.forEach(c=>{
+
+let card=document.createElement("div");
+
+card.className="card";
+
+card.onclick=()=>openCard(card,c);
+
+game.appendChild(card);
+
+});
+
+
+function openCard(card,color){
+
+if(lock || card.innerHTML!="") return;
+
+card.innerHTML=color;
+
+
+if(first==""){
+
+first=color;
+card1=card;
+
+}
+
+else{
+
+second=color;
+lock=true;
+
+
+setTimeout(()=>{
+
+if(first==second){
+
+score++;
+
+document.getElementById("score").innerHTML=
+"Score | स्कोर: "+score;
+
+}
+
+else{
+
+card1.innerHTML="";
+card.innerHTML="";
+
+}
+
+first="";
+second="";
+lock=false;
+
+
+},700);
+
+}
+
+}
+
+
+let timer=setInterval(()=>{
+
+time--;
+
+document.getElementById("time").innerHTML=
+"Time | समय: "+time;
+
+
+if(time<=0){
+
+clearInterval(timer);
+
+alert("Game Over | गेम समाप्त");
+
+}
+
+},1000);
+
+
+</script>
+
+
+</body>
+</html>
